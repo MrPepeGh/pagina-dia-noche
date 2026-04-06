@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Facturas</title>
+<link rel="stylesheet" href="css\style.css">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Gelasio:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<div>
+<div class="logo">Cameriere Admin</div>
+
+<div class="menu">
+<a href="mesas.html">Mesas</a>
+<a href="productos.html">Productos</a>
+<a href="facturas.html">Facturas</a>
+</div>
+</div>
+
+<div class="logout">
+<button>Cerrar sesión</button>
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="title">Panel de Administración</div>
+<button class="dark-btn" onclick="modoOscuro()">Modo oscuro</button>
+<div class="section-title">Facturas</div>
+
+
+<div class="invoice">
+Orden: 0 <br>
+Cliente: 1 <br>
+Mesa: 1 <br>
+Total: $28000.00
+</div>
+
+<div class="invoice">
+Orden: 0 <br>
+Cliente: 1 <br>
+Mesa: 3 <br>
+Total: $11000.00
+</div>
+
+<div class="invoice">
+Orden: 0 <br>
+Cliente: 1 <br>
+Mesa: 1 <br>
+Total: $91000.00
+</div>
+
+<div class="invoice">
+Orden: 0 <br>
+Cliente: 1 <br>
+Mesa: 2 <br>
+Total: $175000.00
+</div>
+
+<div class="invoice">
+Orden: 0 <br>
+Cliente: 1 <br>
+Mesa: 1 <br>
+Total: $69000.00
+</div>
+
+
+</div>
+</div>
+<script>
+
+function modoOscuro(){
+    document.body.classList.toggle("dark-mode");
+}
+
+</script>
+<script>
+const socket = new WebSocket("ws://localhost:3002");
+
+socket.onopen = () => {
+    console.log("Conectado al servidor WebSocket");
+};
+
+socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+
+    if (data.type === "factura") {
+        agregarFactura(data);
+    }
+};
+
+function agregarFactura(f) {
+    const contenedor = document.querySelector(".main");
+
+    const div = document.createElement("div");
+    div.classList.add("invoice");
+
+    div.innerHTML = `
+        Orden: ${f.orden} <br>
+        Cliente: ${f.cliente} <br>
+        Mesa: ${f.mesa} <br>
+        Total: $${f.total}
+    `;
+
+    contenedor.appendChild(div);
+}
+</script>
+</body>
+</html>

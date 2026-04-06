@@ -1,0 +1,148 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body{
+    background:#f4f4f4;
+}
+.container{
+    display:flex;
+}
+.sidebar{
+    width:230px;
+    background:white;
+    min-height:100vh;
+    border-right:1px solid #ddd;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+.logo{
+    padding:20px;
+    font-weight:bold;
+    color:#d97706;
+    font-size:20px;
+}
+.menu{
+    padding:10px 20px;
+}
+.menu a{
+    text-decoration:none;
+    color:#333;
+    display:block;
+    margin:8px 0;
+}
+.dark-mode .menu a{
+    color:white;
+}
+.logout{
+    padding:20px;
+}
+.logout button{
+    width:100%;
+    padding:10px;
+    background:#d97706;
+    color:white;
+    border:none;
+    border-radius:6px;
+}
+.main{
+    flex:1;
+    padding:30px;
+}
+.title{
+    font-size:26px;
+    margin-bottom:25px;
+}
+.section-title{
+    font-size:20px;
+    margin-bottom:15px;
+}
+.top-bar{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+input{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    flex:1;
+}
+.small-input{
+    width:120px;
+}
+button{
+    background:#d97706;
+    border:none;
+    color:white;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+.card{
+    background:white;
+    padding:18px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.card-title{
+    font-weight:bold;
+}
+.price{
+    color:#d97706;
+    margin:8px 0;
+}
+.actions a{
+    text-decoration:none;
+    margin-right:10px;
+}
+.edit{
+    color:#2563eb;
+}
+.delete{
+    color:#ef4444;
+}
+.invoice{
+    background:white;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:15px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.dark-btn{
+    margin-bottom:15px;
+}
+.dark-mode{
+    background:#1e1e1e;
+    color:white;
+}
+.dark-mode .sidebar{
+    background:#2b2b2b;
+}
+.dark-mode .card,
+.dark-mode .invoice{
+    background:#333;
+    color:white;
+}
+.dark-mode input{
+    background:#444;
+    color:white;
+    border:1px solid #666;
+}
+.dark-mode{
+    font-family: 'Gelasio', serif;
+}
+.dark-mode .title,
+.dark-mode .section-title,
+.dark-mode .card-title,
+.dark-mode .logo{
+    font-family: 'Grand Hotel', cursive;
+}

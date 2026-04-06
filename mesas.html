@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mesas</title>
+<link rel="stylesheet" href="css\style.css">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Gelasio:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<div>
+<div class="logo">Cameriere Admin</div>
+
+<div class="menu">
+<a href="mesas.html">Mesas</a>
+<a href="productos.html">Productos</a>
+<a href="facturas.html">Facturas</a>
+</div>
+</div>
+
+<div class="logout">
+<button>Cerrar sesión</button>
+</div>
+
+</div>
+
+<div class="main">
+
+<div class="title">Panel de Administración</div>
+<button class="dark-btn" onclick="modoOscuro()">Modo oscuro</button>
+<div class="section-title">Administrar Mesas</div>
+
+<div class="top-bar">
+<input id="nombreMesa" placeholder="Número/Nombre de mesa">
+<button onclick="crearMesa()">Añadir Mesa</button>
+</div>
+<script>
+function crearMesa() {
+    const nombre = document.getElementById("nombreMesa").value;
+
+    const xml = `
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:res="restaurant.soap">
+        <soapenv:Header/>
+        <soapenv:Body>
+            <res:create_mesa>
+                <nombre>${nombre}</nombre>
+            </res:create_mesa>
+        </soapenv:Body>
+    </soapenv:Envelope>
+    `;
+
+    fetch("http://localhost:3004", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/xml"
+        },
+        body: xml
+    })
+    .then(res => res.text())
+    .then(data => {
+        console.log(data);
+        agregarMesa(nombre);
+    });
+}
+
+function agregarMesa(nombre) {
+    const grid = document.querySelector(".grid");
+
+    const div = document.createElement("div");
+    div.classList.add("card");
+
+    div.innerHTML = `
+        <div class="card-title">${nombre}</div>
+        <div class="actions">
+            <a class="edit">Editar</a>
+            <a class="delete">Eliminar</a>
+        </div>
+    `;
+
+    grid.appendChild(div);
+}
+</script>
+
+
+<div class="grid">
+
+<div class="card">
+<div class="card-title">Mesa Came1</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Mesa Came2</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Mesa Came3</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+<script>
+
+function modoOscuro(){
+    document.body.classList.toggle("dark-mode");
+}
+
+</script>
+</body>
+</html>

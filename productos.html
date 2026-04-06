@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Productos</title>
+<link rel="stylesheet" href="css\style.css">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Gelasio:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<div>
+<div class="logo">Cameriere Admin</div>
+
+<div class="menu">
+<a href="mesas.html">Mesas</a>
+<a href="productos.html">Productos</a>
+<a href="facturas.html">Facturas</a>
+</div>
+</div>
+
+<div class="logout">
+<button>Cerrar sesión</button>
+</div>
+
+</div>
+
+
+<div class="main">
+
+<div class="title">Panel de Administración</div>
+<button class="dark-btn" onclick="modoOscuro()">Modo oscuro</button>
+<div class="section-title">Administrar Productos</div>
+
+<div class="top-bar">
+<input id="nombreProducto" placeholder="Nombre del producto">
+<input id="precioProducto" class="small-input" placeholder="Precio">
+<button onclick="crearProducto()">Añadir Producto</button>
+</div>
+<script>
+function crearProducto() {
+    const nombre = document.getElementById("nombreProducto").value;
+    const precio = parseInt(document.getElementById("precioProducto").value);
+
+    const xml = `
+    <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:res="restaurant.soap">
+        <soapenv:Header/>
+        <soapenv:Body>
+            <res:create_producto>
+                <nombre>${nombre}</nombre>
+                <precio>${precio}</precio>
+            </res:create_producto>
+        </soapenv:Body>
+    </soapenv:Envelope>
+    `;
+
+    fetch("http://localhost:3004", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/xml"
+        },
+        body: xml
+    })
+    .then(res => res.text())
+    .then(data => {
+        console.log(data);
+        agregarProducto(nombre, precio);
+    });
+}
+
+function agregarProducto(nombre, precio) {
+    const grid = document.querySelector(".grid");
+
+    const div = document.createElement("div");
+    div.classList.add("card");
+
+    div.innerHTML = `
+        <div class="card-title">${nombre}</div>
+        <div class="price">$${precio}</div>
+        <div class="actions">
+            <a class="edit">Editar</a>
+            <a class="delete">Eliminar</a>
+        </div>
+    `;
+
+    grid.appendChild(div);
+}
+</script>
+
+
+<div class="grid">
+
+<div class="card">
+<div class="card-title">Pizza Margarita</div>
+<div class="price">$28000.00</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Tiramisú</div>
+<div class="price">$16000.00</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Lasaña Boloñesa</div>
+<div class="price">$25000.00</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Coca-Cola</div>
+<div class="price">$3500.00</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Pizza super</div>
+<div class="price">$35000.00</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">Pepsi 1.5L</div>
+<div class="price">$11000.00</div>
+<div class="actions">
+<a class="edit">Editar</a>
+<a class="delete">Eliminar</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+function modoOscuro(){
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+</body>
+</html>
